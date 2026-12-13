@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-iko-run",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Publish static HTML pages and compressed images to free public iko.run URLs with no signup or API key. Usable as an n8n AI Agent Tool.",
   "keywords": [
     "n8n-community-node-package",
@@ -14,11 +14,12 @@
   "homepage": "https://iko.run",
   "author": {
     "name": "TornikeO",
+    "email": "tornikeonoprishvili@gmail.com",
     "url": "https://iko.run"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tornikeo/n8n-nodes-iko-run.git"
+    "url": "git+https://github.com/tornikeo/n8n-nodes-iko-run.git"
   },
   "main": "dist/nodes/IkoRun/IkoRun.node.js",
   "scripts": {
