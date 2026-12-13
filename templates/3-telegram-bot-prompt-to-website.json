@@ -3,6 +3,21 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## How it works\n1. Receives any prompt via **Telegram Trigger**.\n2. Generates a single-file mobile-friendly HTML5 page and strips markdown fences.\n3. Publishes it to `https://iko.run/v1/sites` (free, no signup) and replies in Telegram with the live `*.iko.run` URL + QR code.\n\n### Setup\n- Connect your Telegram Bot credential and OpenAI credential.\n- No API key is needed for **Publish to iko.run**.",
+        "height": 240,
+        "width": 420
+      },
+      "id": "sticky-overview",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        0
+      ]
+    },
+    {
+      "parameters": {
         "updates": [
           "message"
         ]
@@ -11,7 +26,10 @@
       "name": "Telegram Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.1,
-      "position": [200, 300]
+      "position": [
+        200,
+        300
+      ]
     },
     {
       "parameters": {
@@ -33,7 +51,10 @@
       "name": "Generate Single-File HTML",
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 1.7,
-      "position": [440, 300]
+      "position": [
+        440,
+        300
+      ]
     },
     {
       "parameters": {
@@ -43,7 +64,10 @@
       "name": "Strip Markdown Fences",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [680, 300]
+      "position": [
+        680,
+        300
+      ]
     },
     {
       "parameters": {
@@ -72,7 +96,10 @@
       "name": "Publish to iko.run",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [920, 300]
+      "position": [
+        920,
+        300
+      ]
     },
     {
       "parameters": {
@@ -83,7 +110,10 @@
       "name": "Reply with Live URL",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1160, 300]
+      "position": [
+        1160,
+        300
+      ]
     }
   ],
   "connections": {

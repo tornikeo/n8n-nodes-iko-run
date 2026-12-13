@@ -3,6 +3,21 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## How it works\n1. Runs every 24 hours and fetches the top 10 Hacker News RSS items.\n2. Builds a clean, mobile-friendly single-file HTML briefing.\n3. Publishes it to `https://iko.run/v1/sites?ttl_seconds=604800` (free, no signup, auto-expires in 7 days) and outputs `url` and `qr_url`.\n\n### Setup\n- No credentials required! Swap the RSS URL or connect Slack/Telegram to the final node.",
+        "height": 240,
+        "width": 420
+      },
+      "id": "sticky-overview",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        0
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -16,7 +31,10 @@
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [220, 300]
+      "position": [
+        220,
+        300
+      ]
     },
     {
       "parameters": {
@@ -26,7 +44,10 @@
       "name": "Fetch Top Stories",
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.1,
-      "position": [440, 300]
+      "position": [
+        440,
+        300
+      ]
     },
     {
       "parameters": {
@@ -36,7 +57,10 @@
       "name": "Build Clean HTML Digest",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [680, 300]
+      "position": [
+        680,
+        300
+      ]
     },
     {
       "parameters": {
@@ -65,7 +89,10 @@
       "name": "Publish Digest to iko.run",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [920, 300]
+      "position": [
+        920,
+        300
+      ]
     }
   ],
   "connections": {
