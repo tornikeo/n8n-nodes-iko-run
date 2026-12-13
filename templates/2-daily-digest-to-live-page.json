@@ -1,0 +1,110 @@
+{
+  "name": "Daily RSS Briefing Published as a Live Webpage on iko.run",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://hnrss.org/frontpage?count=10"
+      },
+      "id": "rss-read",
+      "name": "Fetch Top Stories",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().slice(0, 10);\nconst esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');\nconst date = new Date().toISOString().slice(0, 10);\nconst rows = items.map(({ json }) => {\n  const title = esc(json.title);\n  const link = /^https:\\/\\//i.test(json.link || '') ? esc(json.link) : '#';\n  return `<li><a href=\"${link}\" target=\"_blank\" rel=\"noopener noreferrer\">${title}</a></li>`;\n}).join('\\n');\nconst html = `<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Daily Briefing (${date})</title><style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.6;color:#171717;background:#f7f7f5}h1{font-size:24px;margin-bottom:4px}p.sub{color:#666;margin-top:0}ol{padding-left:20px}li{margin:10px 0}a{color:#2343ce;text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1>Daily Briefing</h1><p class=\"sub\">Generated ${date} via n8n + iko.run</p><ol>${rows}</ol></body></html>`;\nreturn [{ json: { html, date } }];"
+      },
+      "id": "build-html",
+      "name": "Build Clean HTML Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://iko.run/v1/sites?ttl_seconds=604800",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "name": "X-Agent-Name",
+              "value": "n8n-daily-digest-template"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/html",
+        "body": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "publish-iko",
+      "name": "Publish Digest to iko.run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch Top Stories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Top Stories": {
+      "main": [
+        [
+          {
+            "node": "Build Clean HTML Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Clean HTML Digest": {
+      "main": [
+        [
+          {
+            "node": "Publish Digest to iko.run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

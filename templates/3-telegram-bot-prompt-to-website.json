@@ -1,0 +1,139 @@
+{
+  "name": "Telegram Bot: Turn Any Prompt Into a Live Website on iko.run",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ]
+      },
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Return ONLY a complete, valid, self-contained HTML5 document (starting with <!doctype html> and ending with </html>) with all CSS and JavaScript inline. No markdown code fences, no external CDN links, no external https:// image URLs. Make it mobile-friendly."
+            },
+            {
+              "role": "user",
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        }
+      },
+      "id": "generate-html",
+      "name": "Generate Single-File HTML",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.7,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.message?.content || $json.text || '';\nconst html = raw.replace(/^```(?:html)?\\s*/i, '').replace(/\\s*```$/i, '').trim();\nconst chatId = $('Telegram Trigger').first().json.message.chat.id;\nreturn [{ json: { html, chatId } }];"
+      },
+      "id": "clean-html",
+      "name": "Strip Markdown Fences",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://iko.run/v1/sites",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "name": "X-Agent-Name",
+              "value": "n8n-telegram-bot-template"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/html",
+        "body": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "publish-iko",
+      "name": "Publish to iko.run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Strip Markdown Fences').first().json.chatId }}",
+        "text": "=Your page is live:\n{{ $json.url }}\n\nQR code:\n{{ $json.qr_url }}"
+      },
+      "id": "telegram-reply",
+      "name": "Reply with Live URL",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1160, 300]
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Single-File HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Single-File HTML": {
+      "main": [
+        [
+          {
+            "node": "Strip Markdown Fences",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip Markdown Fences": {
+      "main": [
+        [
+          {
+            "node": "Publish to iko.run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to iko.run": {
+      "main": [
+        [
+          {
+            "node": "Reply with Live URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

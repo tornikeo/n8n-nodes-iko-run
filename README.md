@@ -19,6 +19,14 @@ In n8n, open **Settings -> Community Nodes -> Install** and enter:
 n8n-nodes-iko-run
 ```
 
+## Ready-to-import n8n Workflow Templates
+
+These JSON templates in `templates/` use standard built-in n8n HTTP Request / AI Agent Tool nodes, so they work on both **n8n Cloud** and **self-hosted n8n** immediately:
+
+1. `templates/1-ai-agent-webpage-publisher.json`: Chat Trigger + AI Agent that builds and publishes responsive HTML pages to `iko.run` and returns the live URL + QR code.
+2. `templates/2-daily-digest-to-live-page.json`: Scheduled RSS digest compiled into a clean HTML page and published with a 7-day TTL (`ttl_seconds=604800`).
+3. `templates/3-telegram-bot-prompt-to-website.json`: Telegram bot that turns any prompt into a live mobile-friendly webpage and replies with the URL + QR code.
+
 ## Verified Node publishing checklist (n8n Cloud)
 
 1. Push this repository to GitHub (`tornikeo/n8n-nodes-iko-run`).

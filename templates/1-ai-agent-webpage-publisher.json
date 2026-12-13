@@ -1,0 +1,117 @@
+{
+  "name": "AI Agent: Build and Publish a Live Website with iko.run (No Signup)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You build self-contained, single-file responsive HTML pages (with CSS and JavaScript inline, no external CDN scripts or remote https:// images) and publish them to iko.run using the Publish to iko.run tool. Always return the live url and render the qr_url image as ![QR code](qr_url). Never reveal the edit_key unless the user explicitly asks to edit later."
+        }
+      },
+      "id": "ai-agent",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {}
+      },
+      "id": "openai-chat",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [440, 520]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Publish a self-contained HTML page to a free public iko.run URL with no signup. Pass the complete HTML string in the html body. Returns JSON with url, qr_url, slug, and edit_key.",
+        "method": "POST",
+        "url": "https://iko.run/v1/sites",
+        "sendHeaders": true,
+        "parametersHeaders": {
+          "values": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "name": "X-Agent-Name",
+              "value": "n8n-ai-agent-template"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "string",
+        "body": "={html}",
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "html",
+              "description": "Complete self-contained UTF-8 HTML document (inline CSS and JS)",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "iko-http-tool",
+      "name": "Publish to iko.run",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [660, 520]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to iko.run": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
