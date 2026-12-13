@@ -3,6 +3,9 @@
   "nodeVersion": "1.0",
   "codexVersion": "1.0",
   "categories": ["AI", "Development", "Marketing & Content"],
+  "subcategories": {
+    "AI": ["Root Nodes", "Tools"]
+  },
   "resources": {
     "primaryDocumentation": [
       {

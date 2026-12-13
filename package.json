@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-iko-run",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Publish static HTML pages and compressed images to free public iko.run URLs with no signup or API key. Usable as an n8n AI Agent Tool.",
   "keywords": [
     "n8n-community-node-package",
@@ -23,7 +23,7 @@
   },
   "main": "dist/nodes/IkoRun/IkoRun.node.js",
   "scripts": {
-    "build": "tsc && node -e \"const fs=require('fs'); fs.copyFileSync('nodes/IkoRun/ikoRun.svg','dist/nodes/IkoRun/ikoRun.svg'); fs.copyFileSync('nodes/IkoRun/IkoRun.node.json','dist/nodes/IkoRun/IkoRun.node.json');\"",
+    "build": "tsc && node -e \"const fs=require('fs'); for (const f of ['ikoRun.svg','ikoRun.dark.svg','IkoRun.node.json']) fs.copyFileSync('nodes/IkoRun/'+f,'dist/nodes/IkoRun/'+f);\"",
     "typecheck": "tsc --noEmit"
   },
   "files": [
