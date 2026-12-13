@@ -1,0 +1,46 @@
+{
+  "name": "n8n-nodes-iko-run",
+  "version": "0.1.0",
+  "description": "Publish static HTML pages and compressed images to free public iko.run URLs with no signup or API key. Usable as an n8n AI Agent Tool.",
+  "keywords": [
+    "n8n-community-node-package",
+    "iko.run",
+    "html",
+    "static-hosting",
+    "ai-agent",
+    "publishing"
+  ],
+  "license": "MIT",
+  "homepage": "https://iko.run",
+  "author": {
+    "name": "TornikeO",
+    "url": "https://iko.run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tornikeo/n8n-nodes-iko-run.git"
+  },
+  "main": "dist/nodes/IkoRun/IkoRun.node.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'); fs.copyFileSync('nodes/IkoRun/ikoRun.svg','dist/nodes/IkoRun/ikoRun.svg'); fs.copyFileSync('nodes/IkoRun/IkoRun.node.json','dist/nodes/IkoRun/IkoRun.node.json');\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/IkoRun/IkoRun.node.js"
+    ]
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.7.0"
+  }
+}
